@@ -109,3 +109,23 @@ Get the balance of an account.
 *''balanceAPL'' (S) is the minimally confirmed basic balance (in APL) of the account
 *''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
 *''requestProcessingTime'' (N) is the API request processing time (in millisec)
+
+===Get Blockchain Transactions===
+Get the transactions associated with an account in reverse block timestamp order.
+
+'''Request:'''
+*''requestType'' is ''getBlockchainTransactions''
+*''account'' is the account ID
+*''timestamp'' is the earliest block (in seconds since the genesis block) to retrieve (optional)
+*''type'' is the type of transactions to retrieve (optional)
+*''subtype'' is the subtype of transactions to retrieve (optional)
+*''firstIndex'' is a zero-based index to the first transaction to retrieve (optional)
+*''lastIndex'' is a zero-based index to the last transaction to retrieve (optional)
+*''numberOfConfirmations'' is the required number of confirmations per transaction (optional)
+*''requireBlock'' is the block ID of a block that must be present in the blockchain during execution (optional)
+*''requireLastBlock'' is the block ID of a block that must be last in the blockchain during execution (optional)
+
+'''Response:'''
+*''transactions'' (A) is an array of transactions
+*''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
+*''requestProcessingTime'' (N) is the API request processing time (in millisec)
