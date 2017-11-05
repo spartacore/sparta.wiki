@@ -9,3 +9,69 @@ Each API call is documented below, with definitions given for HTTP request param
 All API calls can be viewed and tested at http://localhost:8080/test while the local server node is running. For specific API calls, use http://localhost:8080/test?requestType=''specificRequestType''.
 
 This document corresponds to SPARTA Version 1.0.0.
+
+==Table Of Contents== 
+
+__TOC__
+
+==General Notes== 
+
+===Flexible Account IDs=== 
+All API requests that require an account ID accept either an account number or the corresponding SPARTA address.
+
+==Create Transaction== 
+
+The following API calls create SPARTA transactions using HTTP POST requests. Follow the links for examples and HTTP POST request parameters specific to each call. Refer to the sections below for HTTP POST request parameters and JSON response fields common to all calls that create transactions.
+*''Send Money''
+
+===Create Transaction Request=== 
+
+The following HTTP POST parameters are common to all API calls that create transactions:
+*''secretPhrase'' is the secret passphrase of the account (optional, but transaction neither signed nor broadcast if omitted)
+*''publicKey'' is the public key of the account (optional if ''secretPhrase'' provided)
+*''feeAPL'' is the fee (in APL) for the transaction:
+**1 SPA, where 1 SPA = 100000000 APL
+*''deadline'' is the deadline (in minutes) for the transaction to be confirmed, 32767 minutes maximum
+*''referencedTransactionFullHash'' creates a chained transaction, meaning that the current transaction cannot be confirmed unless the referenced transaction is also confirmed (optional)
+*''broadcast'' is set to ''false'' to prevent broadcasting the transaction to the network (optional)
+
+===Create Transaction Response=== 
+
+The following JSON response fields are common to all API calls that create transactions:
+*''signatureHash'' (S) is a SHA-256 hash of the transaction signature
+*''unsignedTransactionBytes'' (S) are the unsigned transaction bytes
+*''transactionJSON'' (O) is a transaction object
+*''broadcasted'' (B) is ''true'' if the transaction was broadcast, ''false'' otherwise
+*''requestProcessingTime'' (N) is the API request processing time (in millisec)
+*''transactionBytes'' (S) are the signed transaction bytes
+*''fullHash'' (S) is the full hash of the signed transaction
+*''transaction'' (S) is the ID of the newly created transaction
+
+==Account Operations== 
+
+===Get Account=== 
+Get account information given an account ID.
+
+'''Request:'''
+*''requestType'' is ''getAccount''
+*''account'' is the account ID
+*''includeEffectiveBalance'' is ''true'' to include ''effectiveBalanceSPA'' and ''guaranteedBalanceAPL'' (optional)
+*''requireBlock'' is the block ID of a block that must be present in the blockchain during execution (optional)
+*''requireLastBlock'' is the block ID of a block that must be last in the blockchain during execution (optional)
+
+'''Response:'''
+*''unconfirmedBalanceAPL'' (S) is ''balanceAPL'' less unconfirmed outgoing transactions, the balance displayed in the client
+*''effectiveBalanceAPL'' (N) is the balance (in APL) of the account available for forging
+**''currentHeightTo'' (S)
+**''nextHeightFrom'' (S)
+**''effectiveBalanceAPL'' (S)
+**''currentHeightFrom'' (S)
+**''nextHeightTo'' (S)
+*''forgedBalanceAPL'' (S) is the balance (in APL) that the account has forged
+*''balanceAPL'' (S) is the minimally confirmed basic balance (in APL) of the account
+*''publicKey'' (S) is the public key of the account
+*''requestProcessingTime'' (N) is the API request processing time (in millisec)
+*''guaranteedBalanceAPL'' (S) is the balance (in APL) of the account with at least 1440 confirmations
+*''accountSPA'' (S) is the SPARTA address of the account
+*''account'' (S) is the account number
+*''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
