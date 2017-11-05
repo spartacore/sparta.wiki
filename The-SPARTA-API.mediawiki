@@ -75,3 +75,37 @@ Get account information given an account ID.
 *''accountSPA'' (S) is the SPARTA address of the account
 *''account'' (S) is the account number
 *''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
+
+===Get Account Id===
+Get an account ID given a secret passphrase or public key. POST only.
+
+'''Request:'''
+*''requestType'' is ''getAccountId''
+*''secretPhrase'' is the secret passphrase of the account (optional)
+*''publicKey'' is the public key of the account (optional if ''secretPhrase'' provided)
+
+'''Response:'''
+*''accountSPA'' (S) is the SPARTA address of the account
+*''publicKey'' (S) is the public key of the account
+*''requestProcessingTime'' (N) is the API request processing time (in millisec)
+*''account'' (S) is the account number
+
+===Get Balance===
+Get the balance of an account.
+
+'''Request:'''
+*''requestType'' is ''getBalance''
+*''account'' is an account ID
+*''includeEffectiveBalance'' is ''true'' to include ''effectiveBalanceSPA'' and ''guaranteedBalanceAPL'' (optional)
+*''height'' is the height to retrieve account balance for, if still available (optional)
+*''requireBlock'' is the block ID of a block that must be present in the blockchain during execution (optional)
+*''requireLastBlock'' is the block ID of a block that must be last in the blockchain during execution (optional)
+
+'''Response:'''
+*''unconfirmedBalanceAPL'' (S) is ''balanceAPL'' less unconfirmed outgoing transactions, the balance displayed in the client
+*''guaranteedBalanceAPL'' (S) is the balance (in APL) of the account with at least 1440 confirmations
+*''effectiveBalanceSPA'' (N) is the balance (in SPA) of the account available for forging
+*''forgedBalanceAPL'' (S) is the balance (in APL) that the account has forged
+*''balanceAPL'' (S) is the minimally confirmed basic balance (in APL) of the account
+*''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
+*''requestProcessingTime'' (N) is the API request processing time (in millisec)
