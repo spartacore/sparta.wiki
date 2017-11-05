@@ -145,3 +145,30 @@ Get a list of unconfirmed transaction IDs associated with an account.
 *''unconfirmedTransactionIds'' (A) is an array of unconfirmed transaction IDs
 *''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
 *''requestProcessingTime'' (N) is the API request processing time (in millisec)
+
+===Get Unconfirmed Transactions===
+Get a list of unconfirmed transactions associated with an account.
+
+'''Request:'''
+*''requestType'' is ''getUnconfirmedTransactions''
+*''account'' is one account ID (optional)
+*''requireBlock'' is the block ID of a block that must be present in the blockchain during execution (optional)
+*''requireLastBlock'' is the block ID of a block that must be last in the blockchain during execution (optional)
+*''firstIndex'' is a zero-based index to the first unconfirmed transaction to retrieve (optional)
+*''lastIndex'' is a zero-based index to the last unconfirmed transaction to retrieve (optional)
+
+'''Response:'''
+*''unconfirmedTransactions'' (A) is an array of unconfirmed transactions
+*''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
+*''requestProcessingTime'' (N) is the API request processing time (in millisec)
+
+===Send Money===
+Send SPA to an account. POST only.
+
+'''Request:''' Refer to Create Transaction Request for common parameters.
+*''requestType'' is ''sendMoney''
+*''amountAPL'' is the amount (in APL) in the transaction
+*''recipient'' is the account ID of the recipient
+*''recipientPublicKey'' is the public key of the receiving account (optional, enhances security of a new account)
+
+'''Response:''' Refer to Create Transaction Response.
