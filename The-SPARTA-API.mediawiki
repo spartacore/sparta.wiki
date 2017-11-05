@@ -129,3 +129,19 @@ Get the transactions associated with an account in reverse block timestamp order
 *''transactions'' (A) is an array of transactions
 *''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
 *''requestProcessingTime'' (N) is the API request processing time (in millisec)
+
+===Get Unconfirmed Transaction Ids===
+Get a list of unconfirmed transaction IDs associated with an account.
+
+'''Request:'''
+*''requestType'' is ''getUnconfirmedTransactionIds''
+*''account'' is one account ID (optional)
+*''requireBlock'' is the block ID of a block that must be present in the blockchain during execution (optional)
+*''requireLastBlock'' is the block ID of a block that must be last in the blockchain during execution (optional)
+*''firstIndex'' is a zero-based index to the first transaction ID to retrieve (optional)
+*''lastIndex'' is a zero-based index to the last transaction ID to retrieve (optional)
+
+'''Response:'''
+*''unconfirmedTransactionIds'' (A) is an array of unconfirmed transaction IDs
+*''lastBlock'' (S) is the last block ID on the blockchain (applies if ''requireBlock'' is provided but not ''requireLastBlock'')
+*''requestProcessingTime'' (N) is the API request processing time (in millisec)
